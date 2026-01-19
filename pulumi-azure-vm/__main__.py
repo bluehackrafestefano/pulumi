@@ -1,6 +1,5 @@
 import pulumi
 from pulumi_azure_native import resources, network, compute
-import base64
 
 config = pulumi.Config()
 location = config.get("location") or "westeurope"
