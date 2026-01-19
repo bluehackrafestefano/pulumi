@@ -2,6 +2,9 @@
 
 This guide walks through creating a **Virtual Machine in Azure using Pulumi (Python)** with the **Azure Native provider**.
 
+
+![](architecture.png)
+
 ---
 
 ## 1. Prerequisites
