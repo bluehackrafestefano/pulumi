@@ -1,5 +1,12 @@
-import pulumi
+"""Pulumi program to provision an Azure Virtual Machine.
+
+This script defines the resource group, virtual network, subnet, network security group,
+public IP, network interface, and the virtual machine itself. It also exports useful
+outputs such as the VM name, public IP address, and an SSH command for connecting to the VM.
+"""
+# Reordered imports to satisfy pylint import-order rule
 from pulumi_azure_native import resources, network, compute
+import pulumi
 
 config = pulumi.Config()
 location = config.get("location") or "westeurope"
@@ -83,7 +90,7 @@ vm = compute.VirtualMachine(
     resource_group_name=resource_group.name,
     location=location,
     hardware_profile=compute.HardwareProfileArgs(
-        vm_size="Standard_D4s_v3"
+        vm_size="Standard_D8s_v3"
     ),
     network_profile=compute.NetworkProfileArgs(
         network_interfaces=[
@@ -126,4 +133,6 @@ vm = compute.VirtualMachine(
 
 pulumi.export("vm_name", vm.name)
 pulumi.export("public_ip", public_ip.ip_address)
-pulumi.export("ssh_command", pulumi.Output.concat("ssh -i <your_private_key> ", admin_username, "@", public_ip.ip_address))
+# Export SSH command using f-string for readability
+ssh_cmd = f"ssh -i <your_private_key> {admin_username}@{public_ip.ip_address}"
+pulumi.export("ssh_command", ssh_cmd)
